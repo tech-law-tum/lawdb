@@ -1,0 +1,92 @@
+:root{--ink:#152e38;--muted:#546870;--link:#076859;--line:#d6deda;--soft:#eff3ef;--paper:#fbfcfa;--head:#10333d;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;text-align:left}
+button:disabled{opacity:.5;cursor:default}
+a,.link{color:var(--link);text-decoration:none;font-weight:550}
+button:hover:not(:disabled),a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #d39227;outline-offset:3px}
+.wrap{width:min(1224px,91%);margin:0 auto}
+header{background:var(--head);color:#fff}
+.brandline,.logo,.meta,.headline,.zeile,.werkzeuge,.aktionen,.zeilenkopf,.leiste,.tags,.quelle,nav,#aktiv,#csv{display:flex;align-items:center}
+.brandline,.headline,.zeile,.werkzeuge,.leiste,nav{justify-content:space-between}
+.brandline{padding:21px 0 20px;border-bottom:1px solid #ffffff25}
+.logo{font-size:13px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;gap:12px}
+.logo svg{color:#a7e1c7}
+.logo span{font-weight:500;letter-spacing:.09em;border-left:1px solid #ffffff44;padding-left:14px;color:#bed3d9}
+.meta{gap:26px;font-size:14px}
+#stand{color:#c1d8dc}
+.meta button{font-weight:550}
+.headline{padding:29px 0 34px;gap:38px}
+h1{font:normal clamp(39px,4.6vw,63px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.043em}
+.suchfeld{display:flex;align-items:center;gap:14px;border-radius:7px;padding:0 16px;height:53px;background:white;color:#476169;width:55%;box-shadow:0 2px 6px #0001}
+.suchfeld:focus-within{outline:3px solid #82cdb4;outline-offset:3px}
+#q{width:0;flex:1;background:none;border:0;outline:none;padding:12px 0;color:var(--ink);font-size:17px}
+#q::placeholder{color:#627177}
+kbd{font-size:15px;line-height:24px;text-align:center;width:25px;border:1px solid var(--line);border-radius:4px;color:#607778}
+main{display:grid;grid-template-columns:258px minmax(0,1fr);gap:clamp(34px,5vw,86px);padding-top:32px;align-items:start}
+h2{font-size:21px;letter-spacing:-.02em}
+.zeile,.werkzeuge{min-height:43px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.zeile,.werkzeuge{height:56px}
+.link{font-size:14px}
+#filter label{display:block;color:var(--muted);font-weight:600;font-size:13px;margin:17px 0 6px}
+select,#csv,.weiter{border:1px solid #cad6d3;background:white;border-radius:6px;padding:9px 10px;font-size:14px;height:41px;text-overflow:ellipsis}
+#filter select{width:100%;display:block}
+select:hover,#csv:hover:not(:disabled),.weiter:hover:not(:disabled){border-color:var(--link)}
+select.an{color:#035d4e;border-color:#509080;background:#ecf6f1}
+.aktionen,.tags,#aktiv,#csv{gap:8px;flex-wrap:wrap}
+#csv{font-weight:550;justify-content:center}
+#aktiv{margin-top:14px}
+#aktiv:empty{margin:0}
+article{border-bottom:1px solid var(--line);padding:24px 0 25px}
+.zeilenkopf{gap:8px 13px;color:var(--muted);font-size:14px;flex-wrap:wrap;line-height:1.45;margin-bottom:9px}
+.zeilenkopf time{font-variant-numeric:tabular-nums}
+.typ{font-weight:650;color:var(--link)}
+.typ[data-b="Rechtsprechung"]{color:#354e99}
+.typ[data-b="Rechtsakte"]{color:#854b0a}
+.typ[data-b^="Verbindliche"]{color:#854365}
+.az{overflow-wrap:anywhere}
+.zeilenkopf .az{border-left:1px solid #c5d0ca;padding-left:12px;font-size:13px}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.3}
+h3 button{font-weight:640;letter-spacing:inherit}
+h3 button:hover{color:var(--link)}
+article p,#inhalt p{line-height:1.61;margin:9px 0 13px;color:#324851;overflow-wrap:anywhere}
+.tags button,#aktiv button,.tag{font-size:13px;line-height:1.45;border-radius:4px;background:var(--soft);color:#345954;padding:4px 9px;overflow-wrap:anywhere}
+#aktiv button{background:var(--head);color:white}
+.tags a{margin-left:auto;font-size:14px}
+.hinweis{display:block;color:#80501a;font-weight:550;font-size:13px;margin:7px 0}
+nav{margin:24px 0 36px;font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding:23px 0 30px}
+#liste>p{padding:42px 0 20px}
+dialog{background:var(--paper);color:var(--ink);padding:0;border:0;border-radius:12px;width:min(760px,94vw);max-height:88vh;box-shadow:0 24px 100px #081e2f44}
+dialog::backdrop{background:#0b273585}
+.leiste{position:sticky;top:0;background:var(--head);color:white;padding:13px 28px;font-size:14px;gap:12px}
+#schliessen{font-size:25px;line-height:1;padding:1px 5px}
+#inhalt{padding:26px 32px 32px}
+#modalTitel{font:normal 32px/1.18 Georgia,serif;letter-spacing:-.02em;margin-bottom:13px;overflow-wrap:anywhere}
+#inhalt h3{margin:23px 0 10px;font-size:16px}
+#inhalt .hinweis{background:#fcf1d8;padding:8px 12px;border-radius:4px;font-size:14px}
+.quelle{margin:8px 0;gap:12px;font-size:15px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:125px minmax(0,1fr);gap:8px;font-size:14px;margin:22px 0}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+@media(min-width:950px) and (min-height:820px){aside{position:sticky;top:22px}}
+@media(max-width:900px){main{grid-template-columns:210px minmax(0,1fr);gap:30px}.headline{gap:24px}kbd{display:none}.suchfeld{width:54%}#q{font-size:16px}.actions{gap:6px}}
+@media(max-width:760px){.brandline{padding:13px 0}.meta{font-size:13px}#stand{display:none}.headline{display:block;padding:18px 0 22px}.suchfeld{width:100%;margin-top:16px;height:47px;gap:10px;padding:0 12px}.logo{gap:7px;font-size:11px}.logo span{padding-left:8px}.wrap{width:92%}main{display:block;padding-top:14px}.zeile{height:38px;min-height:0;padding-bottom:4px;border:0}#filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#filter label{margin:8px 0 4px}.werkzeuge{margin-top:24px}#filter select{height:37px;padding:6px}.tags a{margin-left:0}h2{font-size:18px}h3{font-size:19px}article{padding:19px 0}article p{font-size:15px}.zeilenkopf{font-size:13px;gap:5px 9px}.leiste{padding:12px 16px}#inhalt{padding:17px}#modalTitel{font-size:26px}dl{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:460px){#q{font-size:16px}#q::placeholder{font-size:14px}.aktionen select,#csv{font-size:13px;padding:6px;height:34px}#csv svg{display:none}.werkzeuge{gap:6px}.aktionen{flex-wrap:nowrap}.logo span{display:none}.zeilenkopf .az{border:0;padding-left:0}.werkzeuge h2{font-size:16px}nav{font-size:13px}.weiter{padding:7px}}
+.kiwahl{border-bottom:1px solid var(--line);background:#f1f5f2}
+#kiwahl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 0}
+#kiwahl button{font-size:14px;font-weight:550;padding:7px 11px;line-height:1.35;border-radius:5px;color:#294c4e}
+#kiwahl button[aria-pressed=true]{color:white;background:#066655}
+#kiwahl button:first-child{margin-right:5px}
+#kiwahl .zahl{font-size:12px;opacity:.8;margin-left:6px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.kiinfo{background:#edf5f2;color:#234c48;border-left:3px solid #65aa91;padding:10px 14px;line-height:1.5;font-size:15px;margin:12px 0 15px}
+.kiinfo strong{display:block;color:#165349;font-size:13px;margin:0 0 4px}
+.kiinfo.basis{background:#f0f3f6;color:#384b61;border-color:#94a8bc}
+.kiinfo.basis strong{color:#37526b}
+@media(min-width:950px) and (max-height:885px){aside{position:static}}
+@media(max-width:1100px){#kiwahl{gap:4px}#kiwahl button{font-size:13px;padding:7px}}
+@media(max-width:760px){#kiwahl{padding:10px 0;gap:4px 3px}#kiwahl button{font-size:13px;padding:6px 7px}#kiwahl button:first-child{margin-right:0}#kiwahl .zahl{display:none}.kiinfo{font-size:14px}}
+.downloads{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-bottom:12px}

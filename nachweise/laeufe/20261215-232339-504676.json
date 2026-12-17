@@ -1,0 +1,30 @@
+{
+  "zeit": "2026-12-15T23:23:39.504676+01:00",
+  "geprueft": "Nachrecherche 15.12.2026 zur KI-Ersterfassung. OLG Hamm, LG Kiel, LG Frankfurt am Main, LG Aachen, Bundesnetzagentur, IMDRF und WHO. Trennung von Produkt- und Betreiberhaftung. Abgleich aller Ausgaben.",
+  "offen": "Weiter beobachten sind Rechtsmittel in den Urheberrechtsverfahren, die MDR/IVDR-Reform und der Stand vorläufiger Leitlinien. Externe Volltexte zu Kiel und Frankfurt geprüft, Landesportale im Recherchewerkzeug nicht direkt abrufbar. Gerichte und Einzelmaßnahmen sind eine Auswahl.",
+  "status": "Aktualisiert",
+  "gesamt": 745,
+  "ki": 163,
+  "neu": 10,
+  "geaendert": 5,
+  "neue_ids": [
+    "08e47622c3ad5a67",
+    "221292c1b15f084e",
+    "2c7fd30d830cecd0",
+    "33092cdc8a9ef891",
+    "65cd2b6631edf604",
+    "b732685faae66669",
+    "d4d370a970f0c39d",
+    "d743cf86088cab29",
+    "dbd0268b71c04b3b",
+    "e10c4f95d6fc04c5"
+  ],
+  "geaenderte_ids": [
+    "0aefceb1875d7145",
+    "0e7c1d1e30651245",
+    "4c8ab5edfbb74799",
+    "6dd733ea14aa7375",
+    "d5c1e904603038ee"
+  ],
+  "sicherung": "sicherungen/20261215-232339-504676.zip"
+}
