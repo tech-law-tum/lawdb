@@ -1,0 +1,99 @@
+name: lawdb prüfen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user -r werkzeuge/requirements.txt
+      - run: python3 -B -m unittest discover -s tests -v
+      - run: node --check ansicht/suche.js
+      - run: python3 -B werkzeuge/website.py
+
+  fundstellen:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user -r werkzeuge/requirements.txt
+      - name: Öffentliche Verzeichnisse von DSK und EDSA prüfen
+        run: |
+          python3 -B werkzeuge/quellencheck.py > "$RUNNER_TEMP/fundstellen.jsonl" || ergebnis=$?
+          echo "Neue Fundstellen zur inhaltlichen Prüfung" >> "$GITHUB_STEP_SUMMARY"
+          wc -l < "$RUNNER_TEMP/fundstellen.jsonl" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/fundstellen.jsonl"
+          exit "${ergebnis:-0}"
+
+  veroeffentlichen:
+    needs: pruefen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: lawdb-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+      - name: Geprüfte Dateien aus main auf gh-pages übernehmen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main gh-pages
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Es gibt inzwischen einen neueren Stand."
+            exit 0
+          fi
+          alt=$(git rev-parse origin/gh-pages)
+          test -z "$(git ls-tree --name-only "$alt" | grep -vEx '\.nojekyll|index\.html|Datenschutz\.(csv|sqlite)' || true)"
+          baum=$(
+            {
+              printf '100644 blob %s\t.nojekyll\n' "$(git hash-object -w --stdin </dev/null)"
+              printf '100644 blob %s\tindex.html\n' "$(git rev-parse HEAD:Datenschutz.html)"
+              printf '100644 blob %s\tDatenschutz.csv\n' "$(git rev-parse HEAD:Datenschutz.csv)"
+              printf '100644 blob %s\tDatenschutz.sqlite\n' "$(git rev-parse HEAD:Datenschutz.sqlite)"
+            } | git mktree
+          )
+          if [ "$baum" = "$(git rev-parse "$alt^{tree}")" ]; then
+            echo "Website bereits aktuell."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          neu=$(git commit-tree "$baum" -p "$alt" -m "Website für $GITHUB_SHA")
+          git push origin "$neu:refs/heads/gh-pages"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Live-Ausgaben prüfen
+        run: |
+          set -euo pipefail
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then exit 0; fi
+          for name in Datenschutz.html Datenschutz.csv Datenschutz.sqlite; do
+            adresse="https://tech-law-tum.github.io/lawdb/$name"
+            if [ "$name" = Datenschutz.html ]; then adresse="https://tech-law-tum.github.io/lawdb/"; fi
+            for versuch in {1..15}; do
+              if curl --proto '=https' --max-time 25 -fsSL "$adresse?stand=$GITHUB_SHA" -o "$RUNNER_TEMP/site" && cmp -s "$name" "$RUNNER_TEMP/site"; then break; fi
+              sleep 10
+            done
+            cmp "$name" "$RUNNER_TEMP/site"
+          done
