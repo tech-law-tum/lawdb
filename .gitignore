@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+sicherungen/
+nachweise/laeufe/.sperre
+neue_fundstellen.jsonl
+_site/
+.env
+.env.*
