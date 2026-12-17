@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>lawdb · Datenschutz &amp; KI – Quellenarchiv</title>
-<meta name="description" content="Urteile, Rechtsakte, Stellungnahmen und Leitlinien zu Datenschutz und künstlicher Intelligenz in Deutschland und der EU. Mit Volltextsuche, Originalquellen, CSV und SQLite.">
-<style>:root{--ink:#152e38;--muted:#546870;--link:#076859;--line:#d6deda;--soft:#eff3ef;--paper:#fbfcfa;--head:#10333d;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+<title>Legal Database · Datenschutz &amp; KI – Dr. Hayim Malkhasy</title>
+<meta name="description" content="Urteile, Rechtsakte, Stellungnahmen und Leitlinien zu Datenschutz und künstlicher Intelligenz in Deutschland und der EU. Mit Volltextsuche, Filtern und Originalquellen.">
+<meta name="theme-color" content="#38251f">
+<style>:root{
+  --ink:#35241e;
+  --muted:#746052;
+  --link:#944426;
+  --line:#e4d7c7;
+  --soft:#f4eadc;
+  --paper:#fffbf5;
+  --head:#38251f;
+  --cream:#ffefd6;
+  --gold:#f2bf87;
+  --accent:#934525;
+  --body:#503e33;
+  --border:#d6c3b0;
+  font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -16,35 +30,39 @@ button{border:0;background:none;padding:0;text-align:left}
 button:disabled{opacity:.5;cursor:default}
 a,.link{color:var(--link);text-decoration:none;font-weight:550}
 button:hover:not(:disabled),a:hover{text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:3px solid #d39227;outline-offset:3px}
+:focus-visible{outline:3px solid #c07633;outline-offset:3px}
 .wrap{width:min(1224px,91%);margin:0 auto}
-header{background:var(--head);color:#fff}
+header{background:linear-gradient(112deg,var(--head) 25%,#4a2d22);color:var(--cream)}
+h1 span,.marke svg{color:var(--gold)}
 .brandline,.logo,.meta,.headline,.zeile,.werkzeuge,.aktionen,.zeilenkopf,.leiste,.tags,.quelle,nav,#aktiv,#csv{display:flex;align-items:center}
 .brandline,.headline,.zeile,.werkzeuge,.leiste,nav{justify-content:space-between}
-.brandline{padding:21px 0 20px;border-bottom:1px solid #ffffff25}
-.logo{font-size:13px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;gap:12px}
-.logo svg{color:#a7e1c7}
-.logo span{font-weight:500;letter-spacing:.09em;border-left:1px solid #ffffff44;padding-left:14px;color:#bed3d9}
-.meta{gap:26px;font-size:14px}
-#stand{color:#c1d8dc}
+.brandline{padding:20px 0;border-bottom:1px solid #f3c9a13b;gap:14px}
+.logo{white-space:nowrap;gap:17px}
+.logo>span+span{border-left:1px solid #f3c9a161;padding-left:17px}
+.marke,.region{font-size:13px;font-weight:650;letter-spacing:.11em;text-transform:uppercase}
+.marke{display:flex;align-items:center;gap:11px}
+.region{color:#e5cdb1;font-weight:500;letter-spacing:.075em}
+.autor{font-size:15px;letter-spacing:.025em;font-weight:500;color:var(--gold)}
+.meta{gap:26px;font-size:14px;white-space:nowrap}
+#stand{color:#ead3ba}
 .meta button{font-weight:550}
 .headline{padding:29px 0 34px;gap:38px}
 h1{font:normal clamp(39px,4.6vw,63px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.043em}
-.suchfeld{display:flex;align-items:center;gap:14px;border-radius:7px;padding:0 16px;height:53px;background:white;color:#476169;width:55%;box-shadow:0 2px 6px #0001}
-.suchfeld:focus-within{outline:3px solid #82cdb4;outline-offset:3px}
+.suchfeld{display:flex;align-items:center;gap:14px;border-radius:7px;padding:0 16px;height:53px;background:var(--paper);color:#805b43;width:55%;box-shadow:0 2px 6px #0001}
+.suchfeld:focus-within{outline:3px solid var(--gold);outline-offset:3px}
 #q{width:0;flex:1;background:none;border:0;outline:none;padding:12px 0;color:var(--ink);font-size:17px}
-#q::placeholder{color:#627177}
-kbd{font-size:15px;line-height:24px;text-align:center;width:25px;border:1px solid var(--line);border-radius:4px;color:#607778}
+#q::placeholder{color:var(--muted)}
+kbd{font-size:15px;line-height:24px;text-align:center;width:25px;border:1px solid var(--line);border-radius:4px;color:#735c49}
 main{display:grid;grid-template-columns:258px minmax(0,1fr);gap:clamp(34px,5vw,86px);padding-top:32px;align-items:start}
 h2{font-size:21px;letter-spacing:-.02em}
 .zeile,.werkzeuge{min-height:43px;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .zeile,.werkzeuge{height:56px}
 .link{font-size:14px}
 #filter label{display:block;color:var(--muted);font-weight:600;font-size:13px;margin:17px 0 6px}
-select,#csv,.weiter{border:1px solid #cad6d3;background:white;border-radius:6px;padding:9px 10px;font-size:14px;height:41px;text-overflow:ellipsis}
+select,#csv,.weiter{border:1px solid var(--border);background:white;border-radius:6px;padding:9px 10px;font-size:14px;height:41px;text-overflow:ellipsis}
 #filter select{width:100%;display:block}
 select:hover,#csv:hover:not(:disabled),.weiter:hover:not(:disabled){border-color:var(--link)}
-select.an{color:#035d4e;border-color:#509080;background:#ecf6f1}
+select.an{color:#7b371f;border-color:#b57650;background:#fff1df}
 .aktionen,.tags,#aktiv,#csv{gap:8px;flex-wrap:wrap}
 #csv{font-weight:550;justify-content:center}
 #aktiv{margin-top:14px}
@@ -53,67 +71,91 @@ article{border-bottom:1px solid var(--line);padding:24px 0 25px}
 .zeilenkopf{gap:8px 13px;color:var(--muted);font-size:14px;flex-wrap:wrap;line-height:1.45;margin-bottom:9px}
 .zeilenkopf time{font-variant-numeric:tabular-nums}
 .typ{font-weight:650;color:var(--link)}
-.typ[data-b="Rechtsprechung"]{color:#354e99}
-.typ[data-b="Rechtsakte"]{color:#854b0a}
-.typ[data-b^="Verbindliche"]{color:#854365}
+.typ[data-b="Rechtsprechung"]{color:#8b3547}
+.typ[data-b="Rechtsakte"]{color:#845414}
+.typ[data-b^="Verbindliche"]{color:#724564}
 .az{overflow-wrap:anywhere}
-.zeilenkopf .az{border-left:1px solid #c5d0ca;padding-left:12px;font-size:13px}
+.zeilenkopf .az{border-left:1px solid var(--border);padding-left:12px;font-size:13px}
 h3{font-size:21px;letter-spacing:-.02em;line-height:1.3}
 h3 button{font-weight:640;letter-spacing:inherit}
 h3 button:hover{color:var(--link)}
-article p,#inhalt p{line-height:1.61;margin:9px 0 13px;color:#324851;overflow-wrap:anywhere}
-.tags button,#aktiv button,.tag{font-size:13px;line-height:1.45;border-radius:4px;background:var(--soft);color:#345954;padding:4px 9px;overflow-wrap:anywhere}
-#aktiv button{background:var(--head);color:white}
+article p,#inhalt p{line-height:1.61;margin:9px 0 13px;color:var(--body);overflow-wrap:anywhere}
+.tags button,#aktiv button,.tag{font-size:13px;line-height:1.45;border-radius:4px;background:var(--soft);color:#66432e;padding:4px 9px;overflow-wrap:anywhere}
+#aktiv button{background:var(--head);color:var(--cream)}
 .tags a{margin-left:auto;font-size:14px}
-.hinweis{display:block;color:#80501a;font-weight:550;font-size:13px;margin:7px 0}
+.hinweis{display:block;color:#81450e;font-weight:550;font-size:13px;margin:7px 0}
 nav{margin:24px 0 36px;font-size:14px;color:var(--muted)}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding:23px 0 30px}
 #liste>p{padding:42px 0 20px}
-dialog{background:var(--paper);color:var(--ink);padding:0;border:0;border-radius:12px;width:min(760px,94vw);max-height:88vh;box-shadow:0 24px 100px #081e2f44}
-dialog::backdrop{background:#0b273585}
-.leiste{position:sticky;top:0;background:var(--head);color:white;padding:13px 28px;font-size:14px;gap:12px}
+dialog{background:var(--paper);color:var(--ink);padding:0;border:0;border-radius:12px;width:min(760px,94vw);max-height:88vh;box-shadow:0 24px 100px #3e201b44}
+dialog::backdrop{background:#301c1685}
+.leiste{position:sticky;top:0;background:var(--head);color:var(--cream);padding:13px 28px;font-size:14px;gap:12px}
 #schliessen{font-size:25px;line-height:1;padding:1px 5px}
 #inhalt{padding:26px 32px 32px}
 #modalTitel{font:normal 32px/1.18 Georgia,serif;letter-spacing:-.02em;margin-bottom:13px;overflow-wrap:anywhere}
 #inhalt h3{margin:23px 0 10px;font-size:16px}
-#inhalt .hinweis{background:#fcf1d8;padding:8px 12px;border-radius:4px;font-size:14px}
+#inhalt .hinweis{background:#faebcf;padding:8px 12px;border-radius:4px;font-size:14px}
 .quelle{margin:8px 0;gap:12px;font-size:15px;overflow-wrap:anywhere}
 dl{display:grid;grid-template-columns:125px minmax(0,1fr);gap:8px;font-size:14px;margin:22px 0}
 dt{color:var(--muted)}
 dd{margin:0;overflow-wrap:anywhere}
 @media(min-width:950px) and (min-height:820px){aside{position:sticky;top:22px}}
-@media(max-width:900px){main{grid-template-columns:210px minmax(0,1fr);gap:30px}.headline{gap:24px}kbd{display:none}.suchfeld{width:54%}#q{font-size:16px}.actions{gap:6px}}
-@media(max-width:760px){.brandline{padding:13px 0}.meta{font-size:13px}#stand{display:none}.headline{display:block;padding:18px 0 22px}.suchfeld{width:100%;margin-top:16px;height:47px;gap:10px;padding:0 12px}.logo{gap:7px;font-size:11px}.logo span{padding-left:8px}.wrap{width:92%}main{display:block;padding-top:14px}.zeile{height:38px;min-height:0;padding-bottom:4px;border:0}#filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#filter label{margin:8px 0 4px}.werkzeuge{margin-top:24px}#filter select{height:37px;padding:6px}.tags a{margin-left:0}h2{font-size:18px}h3{font-size:19px}article{padding:19px 0}article p{font-size:15px}.zeilenkopf{font-size:13px;gap:5px 9px}.leiste{padding:12px 16px}#inhalt{padding:17px}#modalTitel{font-size:26px}dl{grid-template-columns:90px minmax(0,1fr)}}
-@media(max-width:460px){#q{font-size:16px}#q::placeholder{font-size:14px}.aktionen select,#csv{font-size:13px;padding:6px;height:34px}#csv svg{display:none}.werkzeuge{gap:6px}.aktionen{flex-wrap:nowrap}.logo span{display:none}.zeilenkopf .az{border:0;padding-left:0}.werkzeuge h2{font-size:16px}nav{font-size:13px}.weiter{padding:7px}}
-.kiwahl{border-bottom:1px solid var(--line);background:#f1f5f2}
+@media(max-width:900px){main{grid-template-columns:210px minmax(0,1fr);gap:30px}.headline{gap:24px}#stand{display:none}.logo{gap:12px}.logo>span+span{padding-left:12px}kbd{display:none}.suchfeld{width:54%}#q{font-size:16px}.actions{gap:6px}}
+@media(max-width:760px){.brandline{padding:14px 0}.meta{font-size:13px}.headline{display:block;padding:18px 0 22px}.suchfeld{width:100%;margin-top:16px;height:47px;gap:10px;padding:0 12px}.marke,.region{font-size:11px}.autor{font-size:14px}.wrap{width:92%}main{display:block;padding-top:14px}.zeile{height:38px;min-height:0;padding-bottom:4px;border:0}#filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#filter label{margin:8px 0 4px}.werkzeuge{margin-top:24px}#filter select{height:37px;padding:6px}.tags a{margin-left:0}h2{font-size:18px}h3{font-size:19px}article{padding:19px 0}article p{font-size:15px}.zeilenkopf{font-size:13px;gap:5px 9px}.leiste{padding:12px 16px}#inhalt{padding:17px}#modalTitel{font-size:26px}dl{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:460px){#q{font-size:16px}#q::placeholder{font-size:14px}.aktionen select,#csv{font-size:13px;padding:6px;height:34px}#csv svg{display:none}.werkzeuge{gap:6px}.aktionen{flex-wrap:nowrap}.zeilenkopf .az{border:0;padding-left:0}.werkzeuge h2{font-size:16px}nav{font-size:13px}.weiter{padding:7px}}
+.kiwahl{border-bottom:1px solid var(--line);background:#f6ecde}
 #kiwahl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 0}
-#kiwahl button{font-size:14px;font-weight:550;padding:7px 11px;line-height:1.35;border-radius:5px;color:#294c4e}
-#kiwahl button[aria-pressed=true]{color:white;background:#066655}
+#kiwahl button{font-size:14px;font-weight:550;padding:7px 11px;line-height:1.35;border-radius:5px;color:#693d27}
+#kiwahl button[aria-pressed=false]:hover,.tags button:hover{background:#ebd9c3;text-decoration:none}
+#kiwahl button[aria-pressed=true]{color:white;background:var(--accent)}
 #kiwahl button:first-child{margin-right:5px}
 #kiwahl .zahl{font-size:12px;opacity:.8;margin-left:6px;letter-spacing:0;font-variant-numeric:tabular-nums}
-.kiinfo{background:#edf5f2;color:#234c48;border-left:3px solid #65aa91;padding:10px 14px;line-height:1.5;font-size:15px;margin:12px 0 15px}
-.kiinfo strong{display:block;color:#165349;font-size:13px;margin:0 0 4px}
-.kiinfo.basis{background:#f0f3f6;color:#384b61;border-color:#94a8bc}
-.kiinfo.basis strong{color:#37526b}
+.kiinfo{background:#fbebde;color:#5b3325;border-left:3px solid #bd6c44;padding:10px 14px;line-height:1.5;font-size:15px;margin:12px 0 15px}
+.kiinfo strong{display:block;color:#883d23;font-size:13px;margin:0 0 4px}
+.kiinfo.basis{background:#f4eee3;color:#534637;border-color:#b69b6b}
+.kiinfo.basis strong{color:#6d5127}
 @media(min-width:950px) and (max-height:885px){aside{position:static}}
 @media(max-width:1100px){#kiwahl{gap:4px}#kiwahl button{font-size:13px;padding:7px}}
 @media(max-width:760px){#kiwahl{padding:10px 0;gap:4px 3px}#kiwahl button{font-size:13px;padding:6px 7px}#kiwahl button:first-child{margin-right:0}#kiwahl .zahl{display:none}.kiinfo{font-size:14px}}
-.downloads{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-bottom:12px}
+@media(max-width:665px){
+  .brandline{flex-direction:column;align-items:stretch;gap:10px;padding:15px 0 11px}
+  .logo{justify-content:space-between;gap:0}
+  .logo>span+span{padding-left:3.2%}
+  .meta{justify-content:space-between;font-size:12px}
+  #stand{display:inline}
+  .marke{gap:6px}
+  .marke svg{width:20px;height:21px}
+}
+@media(max-width:525px){
+  .region span{display:none}
+  .marke,.region{letter-spacing:.06em}
+  .autor{font-size:13px;letter-spacing:0}
+}
+@media(max-width:374px){
+  .marke svg{display:none}
+  .marke,.region{font-size:10px;letter-spacing:.04em}
+  .autor{font-size:12px}
+  .logo>span+span{padding-left:2%}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="brandline">
-    <div class="logo"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>lawdb <span>Quellenarchiv DE / EU</span></div>
+    <div class="logo">
+      <span class="marke"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>Legal Database</span>
+      <span class="region"><span>Quellenarchiv </span>DE / EU</span>
+      <span class="autor">Dr. Hayim Malkhasy</span>
+    </div>
     <div class="meta"><span id="stand"></span><button id="info">Zum Bestand <span aria-hidden="true">ⓘ</span></button></div>
   </div>
-  <div class="headline"><h1>Datenschutz &amp; KI</h1>
+  <div class="headline"><h1>Datenschutz <span>&amp;</span> KI</h1>
     <div class="suchfeld"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input id="q" type="search" aria-label="Dokumente durchsuchen" placeholder="Thema, Aktenzeichen oder Norm suchen …" autocomplete="off"><kbd>/</kbd></div>
   </div>
 </div></header>
 <div class="kiwahl"><div class="wrap" id="kiwahl" role="group" aria-label="KI nach Rechtsgebiet filtern"></div></div>
-<noscript>Für die Suche bitte JavaScript aktivieren oder den <a href="./Datenschutz.csv">CSV-Gesamtbestand</a> öffnen.</noscript>
+<noscript>Für die Suche bitte JavaScript aktivieren.</noscript>
 <main class="wrap">
   <aside aria-label="Filter">
     <div class="zeile"><h2>Filter</h2><button class="link" id="reset">Zurücksetzen</button></div>
@@ -136,12 +178,6 @@ dd{margin:0;overflow-wrap:anywhere}
   </section>
 </main>
 <footer class="wrap">
-  <div class="downloads" aria-label="Datenbank und Projekt">
-    <a href="./Datenschutz.sqlite" download="Datenschutz.sqlite">SQLite herunterladen</a>
-    <a href="./Datenschutz.csv" download="Datenschutz.csv">Alle Dokumente als CSV</a>
-    <a id="offline" href="./index.html" download="Datenschutz.html" hidden>Offline-Suche speichern</a>
-    <a href="https://github.com/tech-law-tum/lawdb" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </div>
   Auswahl zu Datenschutz und KI mit Schwerpunkt Deutschland und EU. Für den maßgeblichen Wortlaut und die aktuelle Rechtslage bitte die Originale prüfen. Suchbegriffe und Filter werden im Browser verarbeitet.
 </footer>
 <dialog id="detail" aria-labelledby="modalTitel"><div class="leiste"><span id="kopf"></span><button id="schliessen" aria-label="Schließen">×</button></div><div id="inhalt"></div></dialog>
@@ -150,14 +186,6 @@ dd{margin:0;overflow-wrap:anywhere}
 const byId=id=>document.getElementById(id);
 const {dokumente,spalten,gebiete}=JSON.parse(byId('daten').textContent);
 const dialog=byId('detail'), q=byId('q');
-const lokal=location.protocol==='file:';
-const online='https://tech-law-tum.github.io/lawdb/';
-byId('offline').hidden=lokal;
-if(lokal){
-  for(const a of document.querySelectorAll('footer a[download]:not(#offline)')){
-    a.href=new URL(a.getAttribute('href'),online).href;
-  }
-}
 const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'').replace(/ds[\s-]*gvo/g,'dsgvo')
   .replace(/[^a-z0-9]+/g,' ').trim();
@@ -292,10 +320,6 @@ function bestand(){
   const b=details('Quellenarchiv · '+strDatum(stand),'Zum Bestand');
   b.append(element('p','Diese Sammlung enthält '+dokumente.length+' Dokumente zu Datenschutz und künstlicher Intelligenz mit Schwerpunkt Deutschland und EU. '+dokumente.filter(d=>d.ki_bezug).length+' davon sind für die KI-Recherche eingeordnet. Ein Dokument kann mehrere Rechtsgebiete betreffen.'));
   b.append(element('p','Die KI-Leiste filtert nach Rechtsgebiet. „Direkt“ bedeutet, dass die Quelle KI selbst behandelt. „Grundlage“ kennzeichnet übertragbare Regeln und Entscheidungen. Die Erläuterung zur KI-Relevanz ist eine redaktionelle Einordnung. MDR betrifft Medizinprodukte, IVDR die In-vitro-Diagnostik.'));
-  const bezug=element('div','','downloads');
-  bezug.append(link('SQLite herunterladen',online+'Datenschutz.sqlite'),link('Alle Dokumente als CSV',online+'Datenschutz.csv'));
-  for(const a of bezug.children)a.download='';
-  b.append(bezug);
   const dl=element('dl');
   for(const bereich of new Set(dokumente.map(d=>d.bereich))){
     dl.append(element('dt',String(dokumente.filter(d=>d.bereich===bereich).length)),element('dd',bereich));
@@ -305,8 +329,7 @@ function bestand(){
     element('p','Das Datum bezeichnet je nach Quelle Entscheidung, Erlass, Dokumentstand oder Veröffentlichung. Einige Links führen zu amtlichen Pressemitteilungen. Übersetzungen und Anlagen finden sich bei den Zusatzquellen.'),
     element('h3','Suche und Export'),
     element('p','Die Suche kombiniert die eingegebenen Begriffe. Ein Klick auf einen Titel öffnet die Details. Unter „Zusammenhänge“ finden Sie thematisch verbundene Entscheidungen, Stellungnahmen und Rechtsakte. Der Artikelfilter erfasst ausdrücklich hinterlegte Normbezüge. CSV exportiert alle Treffer der aktuellen Auswahl.'),
-    element('p','Die Suche verarbeitet Ihre Eingaben im Browser. Über die Links am Seitenende können Sie SQLite und CSV herunterladen. Die gespeicherte HTML-Datei funktioniert auch offline. Für externe Quellen ist eine Internetverbindung erforderlich.'),
-    link('Dokumentation und Aktualisierung auf GitHub','https://github.com/tech-law-tum/lawdb#readme'));
+    element('p','Die Suche verarbeitet Ihre Eingaben im Browser. Für externe Quellen ist eine Internetverbindung erforderlich.'));
   anzeigen();
 }
 function aufbauen(){
