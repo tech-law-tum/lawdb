@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Datenschutz &amp; KI · Quellenarchiv</title>
+<title>lawdb · Datenschutz &amp; KI – Quellenarchiv</title>
 <meta name="description" content="Urteile, Rechtsakte, Stellungnahmen und Leitlinien zu Datenschutz und künstlicher Intelligenz in Deutschland und der EU. Mit Volltextsuche, Originalquellen, CSV und SQLite.">
 <style>:root{--ink:#152e38;--muted:#546870;--link:#076859;--line:#d6deda;--soft:#eff3ef;--paper:#fbfcfa;--head:#10333d;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}
@@ -104,7 +104,7 @@ dd{margin:0;overflow-wrap:anywhere}
 <body>
 <header><div class="wrap">
   <div class="brandline">
-    <div class="logo"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>Quellenarchiv <span>DE / EU</span></div>
+    <div class="logo"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>lawdb <span>Quellenarchiv DE / EU</span></div>
     <div class="meta"><span id="stand"></span><button id="info">Zum Bestand <span aria-hidden="true">ⓘ</span></button></div>
   </div>
   <div class="headline"><h1>Datenschutz &amp; KI</h1>
@@ -137,8 +137,8 @@ dd{margin:0;overflow-wrap:anywhere}
 </main>
 <footer class="wrap">
   <div class="downloads" aria-label="Datenbank und Projekt">
-    <a href="./Datenschutz.sqlite" download>SQLite herunterladen</a>
-    <a href="./Datenschutz.csv" download>Alle Dokumente als CSV</a>
+    <a href="./Datenschutz.sqlite" download="Datenschutz.sqlite">SQLite herunterladen</a>
+    <a href="./Datenschutz.csv" download="Datenschutz.csv">Alle Dokumente als CSV</a>
     <a id="offline" href="./index.html" download="Datenschutz.html" hidden>Offline-Suche speichern</a>
     <a href="https://github.com/tech-law-tum/lawdb" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
@@ -150,7 +150,14 @@ dd{margin:0;overflow-wrap:anywhere}
 const byId=id=>document.getElementById(id);
 const {dokumente,spalten,gebiete}=JSON.parse(byId('daten').textContent);
 const dialog=byId('detail'), q=byId('q');
-byId('offline').hidden=location.protocol==='file:';
+const lokal=location.protocol==='file:';
+const online='https://tech-law-tum.github.io/lawdb/';
+byId('offline').hidden=lokal;
+if(lokal){
+  for(const a of document.querySelectorAll('footer a[download]:not(#offline)')){
+    a.href=new URL(a.getAttribute('href'),online).href;
+  }
+}
 const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'').replace(/ds[\s-]*gvo/g,'dsgvo')
   .replace(/[^a-z0-9]+/g,' ').trim();
@@ -285,6 +292,10 @@ function bestand(){
   const b=details('Quellenarchiv · '+strDatum(stand),'Zum Bestand');
   b.append(element('p','Diese Sammlung enthält '+dokumente.length+' Dokumente zu Datenschutz und künstlicher Intelligenz mit Schwerpunkt Deutschland und EU. '+dokumente.filter(d=>d.ki_bezug).length+' davon sind für die KI-Recherche eingeordnet. Ein Dokument kann mehrere Rechtsgebiete betreffen.'));
   b.append(element('p','Die KI-Leiste filtert nach Rechtsgebiet. „Direkt“ bedeutet, dass die Quelle KI selbst behandelt. „Grundlage“ kennzeichnet übertragbare Regeln und Entscheidungen. Die Erläuterung zur KI-Relevanz ist eine redaktionelle Einordnung. MDR betrifft Medizinprodukte, IVDR die In-vitro-Diagnostik.'));
+  const bezug=element('div','','downloads');
+  bezug.append(link('SQLite herunterladen',online+'Datenschutz.sqlite'),link('Alle Dokumente als CSV',online+'Datenschutz.csv'));
+  for(const a of bezug.children)a.download='';
+  b.append(bezug);
   const dl=element('dl');
   for(const bereich of new Set(dokumente.map(d=>d.bereich))){
     dl.append(element('dt',String(dokumente.filter(d=>d.bereich===bereich).length)),element('dd',bereich));

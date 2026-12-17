@@ -8,6 +8,8 @@ Durchsuchbares Archiv zu Rechtsprechung, Rechtsakten und Empfehlungen mit Schwer
 
 **Wöchentliche Aktualisierung** über Codex im Repository [tech-law-tum/lawdb](https://github.com/tech-law-tum/lawdb). [Ablauf und Sicherungen](AKTUALISIERUNG.md) · [Laufberichte](nachweise/laeufe/). Die folgenden Bestandszahlen beziehen sich auf die Ausgabe vom 15. Dezember 2026. Die [Online-Suche](https://tech-law-tum.github.io/lawdb/) zeigt die jeweils aktuellen Zahlen.
 
+Bei jeder Aktualisierung des Hauptzweigs prüft [GitHub Actions](https://github.com/tech-law-tum/lawdb/actions/workflows/lawdb.yml) die Quelldaten, die drei Ausgaben und die öffentliche Website. Die automatisierte Sichtung der amtlichen DSK- und EDSA-Verzeichnisse läuft sonntags vor der inhaltlichen Prüfung.
+
 ## Sofort suchen
 
 Die [Online-Suche](https://tech-law-tum.github.io/lawdb/) direkt aufrufen. Über „Offline-Suche speichern“ am Seitenende lässt sich eine eigenständige Kopie sichern. Die gespeicherte Datei per Doppelklick im Browser öffnen. Für aktuelle Inhalte die Website neu laden oder erneut herunterladen.

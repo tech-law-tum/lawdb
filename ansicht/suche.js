@@ -2,7 +2,14 @@
 const byId=id=>document.getElementById(id);
 const {dokumente,spalten,gebiete}=JSON.parse(byId('daten').textContent);
 const dialog=byId('detail'), q=byId('q');
-byId('offline').hidden=location.protocol==='file:';
+const lokal=location.protocol==='file:';
+const online='https://tech-law-tum.github.io/lawdb/';
+byId('offline').hidden=lokal;
+if(lokal){
+  for(const a of document.querySelectorAll('footer a[download]:not(#offline)')){
+    a.href=new URL(a.getAttribute('href'),online).href;
+  }
+}
 const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'').replace(/ds[\s-]*gvo/g,'dsgvo')
   .replace(/[^a-z0-9]+/g,' ').trim();
@@ -137,6 +144,10 @@ function bestand(){
   const b=details('Quellenarchiv · '+strDatum(stand),'Zum Bestand');
   b.append(element('p','Diese Sammlung enthält '+dokumente.length+' Dokumente zu Datenschutz und künstlicher Intelligenz mit Schwerpunkt Deutschland und EU. '+dokumente.filter(d=>d.ki_bezug).length+' davon sind für die KI-Recherche eingeordnet. Ein Dokument kann mehrere Rechtsgebiete betreffen.'));
   b.append(element('p','Die KI-Leiste filtert nach Rechtsgebiet. „Direkt“ bedeutet, dass die Quelle KI selbst behandelt. „Grundlage“ kennzeichnet übertragbare Regeln und Entscheidungen. Die Erläuterung zur KI-Relevanz ist eine redaktionelle Einordnung. MDR betrifft Medizinprodukte, IVDR die In-vitro-Diagnostik.'));
+  const bezug=element('div','','downloads');
+  bezug.append(link('SQLite herunterladen',online+'Datenschutz.sqlite'),link('Alle Dokumente als CSV',online+'Datenschutz.csv'));
+  for(const a of bezug.children)a.download='';
+  b.append(bezug);
   const dl=element('dl');
   for(const bereich of new Set(dokumente.map(d=>d.bereich))){
     dl.append(element('dt',String(dokumente.filter(d=>d.bereich===bereich).length)),element('dd',bereich));
