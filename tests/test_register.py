@@ -1,4 +1,5 @@
 import csv
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -60,6 +61,16 @@ class ArchivTest(unittest.TestCase):
         self.assertEqual([x['id'] for x in zeilen],[d['id'] for d in self.docs])
         self.assertFalse(re.search(r'<script[^>]+src=',html))
         self.assertTrue(register.csv_zelle('=2+2').startswith("'"))
+
+    def test_kopf_und_fusszeile(self):
+        html=(self.ziel/register.HTML).read_text(encoding='utf-8')
+        kopf=re.search(r'<header\b[^>]*>(.*?)</header>',html,re.S)
+        self.assertIsNotNone(kopf)
+        text=' '.join(unescape(re.sub(r'<[^>]+>', ' ', kopf[1])).split())
+        self.assertRegex(text,r'Legal Database.*DE / EU.*Dr\. Hayim Malkhasy')
+        for fuss in re.findall(r'<footer\b[^>]*>(.*?)</footer>',html,re.S):
+            self.assertNotRegex(fuss,r'(?i)\bdownload\b|github\.com|Datenschutz\.(?:csv|sqlite|html)\b')
+        self.assertRegex(html,r'<button\b[^>]*\bid="csv"')
 
     def test_fehlerhafte_eintraege(self):
         basis=json.loads((register.ROOT/'daten'/'eugh.jsonl').read_text(encoding='utf-8').splitlines()[0])

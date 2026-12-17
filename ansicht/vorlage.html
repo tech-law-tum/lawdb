@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>lawdb · Datenschutz &amp; KI – Quellenarchiv</title>
-<meta name="description" content="Urteile, Rechtsakte, Stellungnahmen und Leitlinien zu Datenschutz und künstlicher Intelligenz in Deutschland und der EU. Mit Volltextsuche, Originalquellen, CSV und SQLite.">
+<title>Legal Database · Datenschutz &amp; KI – Dr. Hayim Malkhasy</title>
+<meta name="description" content="Urteile, Rechtsakte, Stellungnahmen und Leitlinien zu Datenschutz und künstlicher Intelligenz in Deutschland und der EU. Mit Volltextsuche, Filtern und Originalquellen.">
+<meta name="theme-color" content="#38251f">
 <style>/*STIL*/</style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="brandline">
-    <div class="logo"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>lawdb <span>Quellenarchiv DE / EU</span></div>
+    <div class="logo">
+      <span class="marke"><svg width="26" height="27" viewBox="0 0 26 27" aria-hidden="true"><path d="M2 5 13 1l11 4-11 4zM2 12l11 4 11-4M2 19l11 4 11-4" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg>Legal Database</span>
+      <span class="region"><span>Quellenarchiv </span>DE / EU</span>
+      <span class="autor">Dr. Hayim Malkhasy</span>
+    </div>
     <div class="meta"><span id="stand"></span><button id="info">Zum Bestand <span aria-hidden="true">ⓘ</span></button></div>
   </div>
-  <div class="headline"><h1>Datenschutz &amp; KI</h1>
+  <div class="headline"><h1>Datenschutz <span>&amp;</span> KI</h1>
     <div class="suchfeld"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input id="q" type="search" aria-label="Dokumente durchsuchen" placeholder="Thema, Aktenzeichen oder Norm suchen …" autocomplete="off"><kbd>/</kbd></div>
   </div>
 </div></header>
 <div class="kiwahl"><div class="wrap" id="kiwahl" role="group" aria-label="KI nach Rechtsgebiet filtern"></div></div>
-<noscript>Für die Suche bitte JavaScript aktivieren oder den <a href="./Datenschutz.csv">CSV-Gesamtbestand</a> öffnen.</noscript>
+<noscript>Für die Suche bitte JavaScript aktivieren.</noscript>
 <main class="wrap">
   <aside aria-label="Filter">
     <div class="zeile"><h2>Filter</h2><button class="link" id="reset">Zurücksetzen</button></div>
@@ -44,12 +49,6 @@
   </section>
 </main>
 <footer class="wrap">
-  <div class="downloads" aria-label="Datenbank und Projekt">
-    <a href="./Datenschutz.sqlite" download="Datenschutz.sqlite">SQLite herunterladen</a>
-    <a href="./Datenschutz.csv" download="Datenschutz.csv">Alle Dokumente als CSV</a>
-    <a id="offline" href="./index.html" download="Datenschutz.html" hidden>Offline-Suche speichern</a>
-    <a href="https://github.com/tech-law-tum/lawdb" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </div>
   Auswahl zu Datenschutz und KI mit Schwerpunkt Deutschland und EU. Für den maßgeblichen Wortlaut und die aktuelle Rechtslage bitte die Originale prüfen. Suchbegriffe und Filter werden im Browser verarbeitet.
 </footer>
 <dialog id="detail" aria-labelledby="modalTitel"><div class="leiste"><span id="kopf"></span><button id="schliessen" aria-label="Schließen">×</button></div><div id="inhalt"></div></dialog>

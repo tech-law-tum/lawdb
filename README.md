@@ -1,4 +1,4 @@
-# lawdb · Datenschutz und künstliche Intelligenz
+# Legal Database · Datenschutz und künstliche Intelligenz
 
 **[Online recherchieren](https://tech-law-tum.github.io/lawdb/)** · [SQLite herunterladen](https://tech-law-tum.github.io/lawdb/Datenschutz.sqlite) · [CSV herunterladen](https://tech-law-tum.github.io/lawdb/Datenschutz.csv) · [Offline-Ausgabe](https://github.com/tech-law-tum/lawdb/raw/refs/heads/main/Datenschutz.html)
 
@@ -12,7 +12,7 @@ Bei jeder Aktualisierung des Hauptzweigs prüft [GitHub Actions](https://github.
 
 ## Sofort suchen
 
-Die [Online-Suche](https://tech-law-tum.github.io/lawdb/) direkt aufrufen. Über „Offline-Suche speichern“ am Seitenende lässt sich eine eigenständige Kopie sichern. Die gespeicherte Datei per Doppelklick im Browser öffnen. Für aktuelle Inhalte die Website neu laden oder erneut herunterladen.
+Die [Online-Suche](https://tech-law-tum.github.io/lawdb/) direkt aufrufen. Für die Offline-Nutzung die oben verlinkte HTML-Datei herunterladen und per Doppelklick im Browser öffnen. Für aktuelle Inhalte die Website neu laden oder die Datei erneut herunterladen.
 
 - Mit der Taste `/` ins Suchfeld springen. Eingaben wie `Schrems II`, `C-311/18`, `Auskunft EuGH` oder `Art. 15 DSGVO` ausprobieren.
 - Für Gerichtsentscheidungen über KI zuerst **KI gesamt**, dann **KI-Bezug → Direkt** und **Bereich → Rechtsprechung** wählen. Über die obere Leiste lässt sich stattdessen ein einzelnes KI-Rechtsgebiet öffnen. Alle Zahlen der Leiste beziehen sich auf den Gesamtbestand. Die Trefferzahl berücksichtigt die aktiven Filter.
