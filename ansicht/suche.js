@@ -155,7 +155,7 @@ function aufbauen(){
     const werte=[...new Set(dokumente.flatMap(feld))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
     if(key==='jahr')werte.reverse();
     sel.add(new Option('Alle',''));
-    werte.forEach(t=>sel.add(new Option(({DE:'Deutschland',EU:'Europäische Union',INT:'International',FR:'Frankreich',IT:'Italien',AT:'Österreich',NL:'Niederlande',ES:'Spanien',IE:'Irland'})[t]||t,t)));
+    werte.forEach(t=>sel.add(new Option(({DE:'Deutschland',EU:'Europäische Union',INT:'International',FR:'Frankreich',IT:'Italien',AT:'Österreich',NL:'Niederlande',ES:'Spanien',IE:'Irland',PL:'Polen',GR:'Griechenland'})[t]||t,t)));
     sel.onchange=aktualisieren;
     auswahl[key]=sel;div.append(lab,sel);byId('filter').append(div);
   }
